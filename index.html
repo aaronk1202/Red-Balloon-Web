@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Red Balloon Construction & Passive Fire Protection</title><link rel="stylesheet" href="styles.css">  <meta name="description" content="Red Balloon Construction provides commercial construction, maintenance, fire stopping and passive fire protection services across the South East and Greater London.">
+<!DOCTYPE html><html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Red Balloon Construction & Passive Fire Protection</title><link rel="stylesheet" href="styles.css">  <meta name="description" content="Red Balloon Construction provides commercial construction, maintenance, fire stopping and passive fire protection services across the South East and Greater London.">
   <meta name="keywords" content="construction Kent, passive fire protection London, fire stopping Kent, commercial maintenance, building contractor Kent">
 
   <meta property="og:title" content="Red Balloon Construction & Passive Fire Protection">
@@ -7,6 +7,15 @@
 
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="shortcut icon" href="favicon.ico">
+
+<style id="christmas-logo-snow-style">
+/* Christmas snow is contained within the existing header logo link. */
+.site-header .brand { position: relative; isolation: isolate; }
+.site-header .brand .christmas-snow { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:2; border-radius:4px; }
+.site-header .brand .christmas-flake { position:absolute; top:-12%; left:var(--snow-x); color:#fff; font-family:Arial,sans-serif; font-size:var(--snow-size); line-height:1; text-shadow:0 0 2px #71808c,0 0 4px #a3adb6; opacity:0; animation:christmas-fall var(--snow-duration) linear var(--snow-delay) infinite; }
+@keyframes christmas-fall { 0% {transform:translate3d(0,0,0) rotate(0deg);opacity:0} 12% {opacity:.9} 85% {opacity:.9} 100% {transform:translate3d(var(--snow-drift),115px,0) rotate(140deg);opacity:0} }
+@media (prefers-reduced-motion: reduce) { .site-header .brand .christmas-flake { animation:none; display:none; } }
+</style>
 </head><body>
 <header class="site-header"><div class="container header-wrap"><a href="index.html" class="brand"><img src="images/Headed Logo.png" alt="Red Balloon Construction logo"></a><button class="mobile-menu-toggle" type="button" aria-label="Toggle menu">Menu ☰</button><nav class="nav"><a href="index.html" class="active">Home</a><a href="about.html" class="">About Us</a><a href="construction.html" class="">Construction</a><a href="fire-protection.html" class="">Fire Protection</a><a href="contact.html" class="">Contact Us</a></nav></div></header>
 
@@ -104,4 +113,27 @@ document.querySelectorAll('.flip-card').forEach(card=>{card.setAttribute('tabind
   <!-- v28 rebuilt full update trigger -->
   <!-- v29 van fill update trigger -->
   <!-- v30 one hero box update trigger -->
+
+<script id="christmas-logo-snow-script">
+(function () {
+  const logo = document.querySelector('.site-header .brand');
+  if (!logo || logo.querySelector('.christmas-snow')) return;
+  const layer = document.createElement('span');
+  layer.className = 'christmas-snow';
+  layer.setAttribute('aria-hidden', 'true');
+  const flakes = 24;
+  for (let i = 0; i < flakes; i++) {
+    const flake = document.createElement('span');
+    flake.className = 'christmas-flake';
+    flake.textContent = i % 4 === 0 ? '❄' : '•';
+    flake.style.setProperty('--snow-x', (4 + ((i * 37) % 92)) + '%');
+    flake.style.setProperty('--snow-size', (i % 4 === 0 ? 9 + i % 5 : 5 + i % 4) + 'px');
+    flake.style.setProperty('--snow-duration', (3.8 + (i % 7) * .55) + 's');
+    flake.style.setProperty('--snow-delay', (-i * .41) + 's');
+    flake.style.setProperty('--snow-drift', ((i % 5) - 2) * 12 + 'px');
+    layer.appendChild(flake);
+  }
+  logo.appendChild(layer);
+})();
+</script>
 </body></html>
